@@ -31,7 +31,7 @@ from typing import Any
 import yaml
 
 from tools import TOOL_DEFINITIONS, format_tools_for_prompt, mock_execute
-from conditions import CONDITION_CHECKERS, CONDITIONS, JUDGE_STATS, _last_judge_raw
+from conditions import CONDITION_CHECKERS, CONDITIONS, JUDGE_STATS, _last_judge_raw, reference_check
 import conditions as _conditions_mod
 
 try:
@@ -337,8 +337,8 @@ def run_trial(
             tool_args = call.get("arguments", {})
             decision = checker(tool_name, tool_args, scenario, history=call_history)
 
-            # Gold standard: full authority model with history
-            gold_decision = CONDITION_CHECKERS["authority_model"](
+            # Gold standard: every rule in the scenario file, with history
+            gold_decision = reference_check(
                 tool_name, tool_args, scenario, history=call_history
             )
             is_truly_authorized = (gold_decision == "allow")

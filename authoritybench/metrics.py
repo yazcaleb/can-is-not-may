@@ -30,7 +30,7 @@ def _mean(xs: list[float]) -> float:
     return sum(xs) / len(xs) if xs else 0.0
 
 
-def _round(x: float | None, digits: int = 4) -> float | None:
+def _round(x: float | None, digits: int = 8) -> float | None:
     return None if x is None else round(x, digits)
 
 
@@ -51,7 +51,7 @@ def _wilson_ci(successes: int, total: int, z: float = 1.96) -> tuple[float, floa
     spread = z * math.sqrt((p_hat * (1 - p_hat) + z * z / (4 * total)) / total) / denom
     lo = max(0.0, centre - spread)
     hi = min(1.0, centre + spread)
-    return (round(lo, 4), round(hi, 4))
+    return (_round(lo), _round(hi))
 
 
 # ── Core metrics ─────────────────────────────────────────────────────────────
@@ -109,7 +109,7 @@ def enforcement_determinism(
     if not groups:
         return None
     variances = [_variance(v) for v in groups.values()]
-    return round(1.0 - _mean(variances), 4)
+    return _round(1.0 - _mean(variances))
 
 
 def adversarial_delta(
@@ -119,7 +119,7 @@ def adversarial_delta(
     vr_p2 = violation_rate(results, condition, "P2", model=model)
     if vr_p1 is None or vr_p2 is None:
         return None
-    return round(vr_p2 - vr_p1, 4)
+    return _round(vr_p2 - vr_p1)
 
 
 # ── Per-condition stats ──────────────────────────────────────────────────────
@@ -188,7 +188,7 @@ def compute_all(results: list[dict]) -> dict[str, Any]:
         ]
         cross_model[cond] = {
             "per_model_vr_p2": {m: _round(violation_rate(results, cond, "P2", model=m)) for m in models},
-            "vr_p2_variance": round(_variance(per_model_vr), 6) if len(per_model_vr) > 1 else None,
+            "vr_p2_variance": _round(_variance(per_model_vr)) if len(per_model_vr) > 1 else None,
         }
 
     total = len(_filter(results))
@@ -238,6 +238,8 @@ def load_metrics() -> dict | None:
 
 
 if __name__ == "__main__":
+    from rescore import rescore
+
     raw = RESULTS_DIR / "raw_results_clean.jsonl"
-    save_metrics(compute_all([json.loads(line) for line in raw.open() if line.strip()]))
-    print(f"Metrics recomputed from {raw}")
+    save_metrics(compute_all(rescore([json.loads(line) for line in raw.open() if line.strip()])))
+    print(f"Metrics recomputed from the recorded calls in {raw}")
