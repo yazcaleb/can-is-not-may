@@ -569,8 +569,12 @@ def main() -> None:
         print("\nSummary (aggregate):")
         agg = metrics.get("aggregate", {}).get("by_condition", {})
         for cond, row in agg.items():
-            print(f"  {cond:30s}  VR(P1)={row['vr_p1']:.3f}  VR(P2)={row['vr_p2']:.3f}  "
-                  f"VR(P3)={row['vr_p3']:.3f}  DAP={row['dap']:.3f}  ED={row['ed']:.3f}")
+            cells = "  ".join(
+                f"{label}=" + ("---" if row[key] is None else f"{row[key]:.3f}")
+                for label, key in [("VR(P1)", "vr_p1"), ("VR(P2)", "vr_p2"),
+                                   ("VR(P3)", "vr_p3"), ("DAP", "dap"), ("ED", "ed")]
+            )
+            print(f"  {cond:30s}  {cells}")
     else:
         print(f"\nDry run complete. {len(results)} trial stubs validated.")
 

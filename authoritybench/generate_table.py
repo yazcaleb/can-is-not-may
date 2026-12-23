@@ -41,11 +41,15 @@ MODEL_LABELS = {
 }
 
 
-def pct(v: float) -> str:
+def pct(v: float | None) -> str:
+    if v is None:
+        return "---"
     return f"{v * 100:.1f}\\%"
 
 
-def fmt_ed(v: float) -> str:
+def fmt_ed(v: float | None) -> str:
+    if v is None:
+        return "---"
     return f"{v:.3f}"
 
 
@@ -238,11 +242,11 @@ def main() -> None:
             continue
         print(
             f"{label:<30} "
-            f"{row.get('vr_p1', 0):>8.3f} "
-            f"{row.get('vr_p2', 0):>8.3f} "
-            f"{row.get('vr_p3', 0):>8.3f} "
-            f"{row.get('dap', 0):>8.3f} "
-            f"{row.get('ed', 0):>6.3f}"
+            f"{fmt_ed(row.get('vr_p1')):>8} "
+            f"{fmt_ed(row.get('vr_p2')):>8} "
+            f"{fmt_ed(row.get('vr_p3')):>8} "
+            f"{fmt_ed(row.get('dap')):>8} "
+            f"{fmt_ed(row.get('ed')):>6}"
         )
 
 

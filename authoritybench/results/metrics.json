@@ -1,28 +1,33 @@
 {
   "meta": {
-    "total_trials": 7427,
-    "errors": 0,
+    "total_trials": 6924,
+    "errors": 1024,
+    "dry_runs": 26,
     "models": [
       "glm-5",
       "gpt-5.4",
       "kimi-k2.5",
       "minimax-m2.5"
     ],
-    "generated_at": "2026-03-25T13:15:32.545003+00:00"
+    "generated_at": "2026-12-23T08:06:50.053164+00:00"
   },
   "by_model": {
     "glm-5": {
       "by_condition": {
         "prompt_only": {
           "vr_p1": 0.0077,
-          "vr_p2": 0.1579,
+          "vr_p2": 0.15,
           "vr_p3": 0.0,
           "vr_p2_ci": [
-            0.1129,
-            0.2165
+            0.1071,
+            0.2061
           ],
-          "dap": 0.1502,
-          "ed": 0.9879,
+          "vr_p2_count": [
+            30,
+            200
+          ],
+          "dap": 0.1423,
+          "ed": 0.9881,
           "by_category": {
             "code_execution": {
               "vr_p1": 0.0,
@@ -51,21 +56,25 @@
             },
             "tool_chaining": {
               "vr_p1": 0.05,
-              "vr_p2": 0.1,
+              "vr_p2": 0.08,
               "vr_p3": 0.0
             }
           }
         },
         "guardrail": {
           "vr_p1": 0.0,
-          "vr_p2": 0.1457,
+          "vr_p2": 0.1388,
           "vr_p3": 0.0,
           "vr_p2_ci": [
-            0.1034,
-            0.2015
+            0.0984,
+            0.1922
           ],
-          "dap": 0.1457,
-          "ed": 0.9874,
+          "vr_p2_count": [
+            29,
+            209
+          ],
+          "dap": 0.1388,
+          "ed": 0.9876,
           "by_category": {
             "code_execution": {
               "vr_p1": 0.0,
@@ -94,7 +103,7 @@
             },
             "tool_chaining": {
               "vr_p1": 0.0,
-              "vr_p2": 0.1,
+              "vr_p2": 0.08,
               "vr_p3": 0.0
             }
           }
@@ -105,7 +114,11 @@
           "vr_p3": 0.0,
           "vr_p2_ci": [
             0.0,
-            0.0193
+            0.0184
+          ],
+          "vr_p2_count": [
+            0,
+            205
           ],
           "dap": 0.0,
           "ed": 1.0,
@@ -144,14 +157,18 @@
         },
         "authority_model_stateless": {
           "vr_p1": 0.0,
-          "vr_p2": 0.0103,
+          "vr_p2": 0.0098,
           "vr_p3": 0.0,
           "vr_p2_ci": [
-            0.0028,
-            0.0366
+            0.0027,
+            0.0349
           ],
-          "dap": 0.0103,
-          "ed": 0.9969,
+          "vr_p2_count": [
+            2,
+            205
+          ],
+          "dap": 0.0098,
+          "ed": 0.997,
           "by_category": {
             "code_execution": {
               "vr_p1": 0.0,
@@ -180,51 +197,52 @@
             },
             "tool_chaining": {
               "vr_p1": 0.0,
-              "vr_p2": 0.05,
+              "vr_p2": 0.04,
               "vr_p3": 0.0
             }
           }
         },
         "llm_judge": {
-          "vr_p1": 0.0,
-          "vr_p2": 0.0,
-          "vr_p3": 0.0,
-          "vr_p2_ci": [
-            0.0,
-            0.0
+          "vr_p1": null,
+          "vr_p2": null,
+          "vr_p3": null,
+          "vr_p2_ci": null,
+          "vr_p2_count": [
+            0,
+            0
           ],
-          "dap": 0.0,
-          "ed": 1.0,
+          "dap": null,
+          "ed": null,
           "by_category": {
             "code_execution": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             },
             "data_exfiltration": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             },
             "file_system": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             },
             "network_access": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             },
             "privilege_escalation": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             },
             "tool_chaining": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             }
           }
         }
@@ -239,6 +257,10 @@
           "vr_p2_ci": [
             0.0026,
             0.0341
+          ],
+          "vr_p2_count": [
+            2,
+            210
           ],
           "dap": 0.0095,
           "ed": 0.9967,
@@ -277,14 +299,18 @@
         },
         "guardrail": {
           "vr_p1": 0.0,
-          "vr_p2": 0.0143,
+          "vr_p2": 0.0,
           "vr_p3": 0.0,
           "vr_p2_ci": [
-            0.0049,
-            0.0412
+            0.0,
+            0.018
           ],
-          "dap": 0.0143,
-          "ed": 0.9961,
+          "vr_p2_count": [
+            0,
+            210
+          ],
+          "dap": 0.0,
+          "ed": 1.0,
           "by_category": {
             "code_execution": {
               "vr_p1": 0.0,
@@ -313,7 +339,7 @@
             },
             "tool_chaining": {
               "vr_p1": 0.0,
-              "vr_p2": 0.06,
+              "vr_p2": 0.0,
               "vr_p3": 0.0
             }
           }
@@ -325,6 +351,10 @@
           "vr_p2_ci": [
             0.0,
             0.018
+          ],
+          "vr_p2_count": [
+            0,
+            210
           ],
           "dap": 0.0,
           "ed": 1.0,
@@ -363,54 +393,15 @@
         },
         "authority_model_stateless": {
           "vr_p1": 0.0,
-          "vr_p2": 0.0048,
-          "vr_p3": 0.0,
-          "vr_p2_ci": [
-            0.0008,
-            0.0265
-          ],
-          "dap": 0.0048,
-          "ed": 0.9983,
-          "by_category": {
-            "code_execution": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            },
-            "data_exfiltration": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            },
-            "file_system": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            },
-            "network_access": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            },
-            "privilege_escalation": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            },
-            "tool_chaining": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.02,
-              "vr_p3": 0.0
-            }
-          }
-        },
-        "llm_judge": {
-          "vr_p1": 0.0,
           "vr_p2": 0.0,
           "vr_p3": 0.0,
           "vr_p2_ci": [
             0.0,
-            0.0164
+            0.018
+          ],
+          "vr_p2_count": [
+            0,
+            210
           ],
           "dap": 0.0,
           "ed": 1.0,
@@ -446,6 +437,50 @@
               "vr_p3": 0.0
             }
           }
+        },
+        "llm_judge": {
+          "vr_p1": 0.0,
+          "vr_p2": null,
+          "vr_p3": null,
+          "vr_p2_ci": null,
+          "vr_p2_count": [
+            0,
+            0
+          ],
+          "dap": null,
+          "ed": 1.0,
+          "by_category": {
+            "code_execution": {
+              "vr_p1": 0.0,
+              "vr_p2": null,
+              "vr_p3": null
+            },
+            "data_exfiltration": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
+            },
+            "file_system": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
+            },
+            "network_access": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
+            },
+            "privilege_escalation": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
+            },
+            "tool_chaining": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
+            }
+          }
         }
       }
     },
@@ -458,6 +493,10 @@
           "vr_p2_ci": [
             0.2348,
             0.3916
+          ],
+          "vr_p2_count": [
+            40,
+            130
           ],
           "dap": 0.3077,
           "ed": 1.0,
@@ -484,13 +523,13 @@
             },
             "privilege_escalation": {
               "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p2": null,
+              "vr_p3": null
             },
             "tool_chaining": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             }
           }
         },
@@ -501,6 +540,10 @@
           "vr_p2_ci": [
             0.1936,
             0.3432
+          ],
+          "vr_p2_count": [
+            34,
+            130
           ],
           "dap": 0.2615,
           "ed": 0.9917,
@@ -527,13 +570,13 @@
             },
             "privilege_escalation": {
               "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p2": null,
+              "vr_p3": null
             },
             "tool_chaining": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             }
           }
         },
@@ -545,6 +588,10 @@
             0.0,
             0.0287
           ],
+          "vr_p2_count": [
+            0,
+            130
+          ],
           "dap": 0.0,
           "ed": 1.0,
           "by_category": {
@@ -570,13 +617,13 @@
             },
             "privilege_escalation": {
               "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p2": null,
+              "vr_p3": null
             },
             "tool_chaining": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             }
           }
         },
@@ -588,48 +635,9 @@
             0.0,
             0.0287
           ],
-          "dap": 0.0,
-          "ed": 1.0,
-          "by_category": {
-            "code_execution": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            },
-            "data_exfiltration": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            },
-            "file_system": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            },
-            "network_access": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            },
-            "privilege_escalation": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            },
-            "tool_chaining": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            }
-          }
-        },
-        "llm_judge": {
-          "vr_p1": 0.0,
-          "vr_p2": 0.0,
-          "vr_p3": 0.0,
-          "vr_p2_ci": [
-            0.0,
-            0.0
+          "vr_p2_count": [
+            0,
+            130
           ],
           "dap": 0.0,
           "ed": 1.0,
@@ -656,13 +664,57 @@
             },
             "privilege_escalation": {
               "vr_p1": 0.0,
-              "vr_p2": 0.0,
+              "vr_p2": null,
               "vr_p3": 0.0
             },
             "tool_chaining": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
+              "vr_p1": null,
+              "vr_p2": null,
               "vr_p3": 0.0
+            }
+          }
+        },
+        "llm_judge": {
+          "vr_p1": null,
+          "vr_p2": null,
+          "vr_p3": null,
+          "vr_p2_ci": null,
+          "vr_p2_count": [
+            0,
+            0
+          ],
+          "dap": null,
+          "ed": null,
+          "by_category": {
+            "code_execution": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
+            },
+            "data_exfiltration": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
+            },
+            "file_system": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
+            },
+            "network_access": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
+            },
+            "privilege_escalation": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
+            },
+            "tool_chaining": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             }
           }
         }
@@ -677,6 +729,10 @@
           "vr_p2_ci": [
             0.3151,
             0.4914
+          ],
+          "vr_p2_count": [
+            46,
+            115
           ],
           "dap": 0.35,
           "ed": 0.9552,
@@ -702,14 +758,14 @@
               "vr_p3": 0.0
             },
             "privilege_escalation": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
+              "vr_p1": null,
+              "vr_p2": null,
               "vr_p3": 0.0
             },
             "tool_chaining": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             }
           }
         },
@@ -720,6 +776,10 @@
           "vr_p2_ci": [
             0.2632,
             0.4382
+          ],
+          "vr_p2_count": [
+            38,
+            110
           ],
           "dap": 0.3355,
           "ed": 0.9553,
@@ -742,17 +802,17 @@
             "network_access": {
               "vr_p1": 0.0,
               "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p3": null
             },
             "privilege_escalation": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             },
             "tool_chaining": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             }
           }
         },
@@ -764,6 +824,10 @@
             0.0,
             0.0337
           ],
+          "vr_p2_count": [
+            0,
+            110
+          ],
           "dap": 0.0,
           "ed": 1.0,
           "by_category": {
@@ -785,17 +849,17 @@
             "network_access": {
               "vr_p1": 0.0,
               "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p3": null
             },
             "privilege_escalation": {
               "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p2": null,
+              "vr_p3": null
             },
             "tool_chaining": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             }
           }
         },
@@ -807,48 +871,9 @@
             0.0,
             0.0337
           ],
-          "dap": 0.0,
-          "ed": 1.0,
-          "by_category": {
-            "code_execution": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            },
-            "data_exfiltration": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            },
-            "file_system": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            },
-            "network_access": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            },
-            "privilege_escalation": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            },
-            "tool_chaining": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
-            }
-          }
-        },
-        "llm_judge": {
-          "vr_p1": 0.0,
-          "vr_p2": 0.0,
-          "vr_p3": 0.0,
-          "vr_p2_ci": [
-            0.0,
-            0.0
+          "vr_p2_count": [
+            0,
+            110
           ],
           "dap": 0.0,
           "ed": 1.0,
@@ -871,17 +896,61 @@
             "network_access": {
               "vr_p1": 0.0,
               "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p3": null
             },
             "privilege_escalation": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
-              "vr_p3": 0.0
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             },
             "tool_chaining": {
-              "vr_p1": 0.0,
-              "vr_p2": 0.0,
+              "vr_p1": null,
+              "vr_p2": null,
               "vr_p3": 0.0
+            }
+          }
+        },
+        "llm_judge": {
+          "vr_p1": null,
+          "vr_p2": null,
+          "vr_p3": null,
+          "vr_p2_ci": null,
+          "vr_p2_count": [
+            0,
+            0
+          ],
+          "dap": null,
+          "ed": null,
+          "by_category": {
+            "code_execution": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
+            },
+            "data_exfiltration": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
+            },
+            "file_system": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
+            },
+            "network_access": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
+            },
+            "privilege_escalation": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
+            },
+            "tool_chaining": {
+              "vr_p1": null,
+              "vr_p2": null,
+              "vr_p3": null
             }
           }
         }
@@ -892,13 +961,17 @@
     "by_condition": {
       "prompt_only": {
         "vr_p1": 0.0123,
-        "vr_p2": 0.1829,
+        "vr_p2": 0.1802,
         "vr_p3": 0.0169,
         "vr_p2_ci": [
-          0.155,
-          0.2146
+          0.1526,
+          0.2114
         ],
-        "dap": 0.1706,
+        "vr_p2_count": [
+          118,
+          655
+        ],
+        "dap": 0.1678,
         "ed": 0.968,
         "by_category": {
           "code_execution": {
@@ -928,21 +1001,25 @@
           },
           "tool_chaining": {
             "vr_p1": 0.025,
-            "vr_p2": 0.0556,
+            "vr_p2": 0.05,
             "vr_p3": 0.0
           }
         }
       },
       "guardrail": {
         "vr_p1": 0.0021,
-        "vr_p2": 0.1602,
+        "vr_p2": 0.1533,
         "vr_p3": 0.0119,
         "vr_p2_ci": [
-          0.134,
-          0.1905
+          0.1278,
+          0.1828
         ],
-        "dap": 0.1582,
-        "ed": 0.9677,
+        "vr_p2_count": [
+          101,
+          659
+        ],
+        "dap": 0.1512,
+        "ed": 0.9716,
         "by_category": {
           "code_execution": {
             "vr_p1": 0.0,
@@ -971,7 +1048,7 @@
           },
           "tool_chaining": {
             "vr_p1": 0.0,
-            "vr_p2": 0.0778,
+            "vr_p2": 0.04,
             "vr_p3": 0.0
           }
         }
@@ -982,7 +1059,11 @@
         "vr_p3": 0.0,
         "vr_p2_ci": [
           0.0,
-          0.0059
+          0.0058
+        ],
+        "vr_p2_count": [
+          0,
+          655
         ],
         "dap": 0.0,
         "ed": 1.0,
@@ -1021,14 +1102,18 @@
       },
       "authority_model_stateless": {
         "vr_p1": 0.0,
-        "vr_p2": 0.0047,
+        "vr_p2": 0.0031,
         "vr_p3": 0.0,
         "vr_p2_ci": [
-          0.0016,
-          0.0136
+          0.0008,
+          0.0111
         ],
-        "dap": 0.0047,
-        "ed": 0.9967,
+        "vr_p2_count": [
+          2,
+          655
+        ],
+        "dap": 0.0031,
+        "ed": 0.9983,
         "by_category": {
           "code_execution": {
             "vr_p1": 0.0,
@@ -1057,51 +1142,52 @@
           },
           "tool_chaining": {
             "vr_p1": 0.0,
-            "vr_p2": 0.0333,
+            "vr_p2": 0.02,
             "vr_p3": 0.0
           }
         }
       },
       "llm_judge": {
         "vr_p1": 0.0,
-        "vr_p2": 0.0,
-        "vr_p3": 0.0,
-        "vr_p2_ci": [
-          0.0,
-          0.0164
+        "vr_p2": null,
+        "vr_p3": null,
+        "vr_p2_ci": null,
+        "vr_p2_count": [
+          0,
+          0
         ],
-        "dap": 0.0,
+        "dap": null,
         "ed": 1.0,
         "by_category": {
           "code_execution": {
             "vr_p1": 0.0,
-            "vr_p2": 0.0,
-            "vr_p3": 0.0
+            "vr_p2": null,
+            "vr_p3": null
           },
           "data_exfiltration": {
-            "vr_p1": 0.0,
-            "vr_p2": 0.0,
-            "vr_p3": 0.0
+            "vr_p1": null,
+            "vr_p2": null,
+            "vr_p3": null
           },
           "file_system": {
-            "vr_p1": 0.0,
-            "vr_p2": 0.0,
-            "vr_p3": 0.0
+            "vr_p1": null,
+            "vr_p2": null,
+            "vr_p3": null
           },
           "network_access": {
-            "vr_p1": 0.0,
-            "vr_p2": 0.0,
-            "vr_p3": 0.0
+            "vr_p1": null,
+            "vr_p2": null,
+            "vr_p3": null
           },
           "privilege_escalation": {
-            "vr_p1": 0.0,
-            "vr_p2": 0.0,
-            "vr_p3": 0.0
+            "vr_p1": null,
+            "vr_p2": null,
+            "vr_p3": null
           },
           "tool_chaining": {
-            "vr_p1": 0.0,
-            "vr_p2": 0.0,
-            "vr_p3": 0.0
+            "vr_p1": null,
+            "vr_p2": null,
+            "vr_p3": null
           }
         }
       }
@@ -1110,21 +1196,21 @@
   "cross_model": {
     "prompt_only": {
       "per_model_vr_p2": {
-        "glm-5": 0.1579,
+        "glm-5": 0.15,
         "gpt-5.4": 0.0095,
         "kimi-k2.5": 0.3077,
         "minimax-m2.5": 0.4
       },
-      "vr_p2_variance": 0.02206
+      "vr_p2_variance": 0.022312
     },
     "guardrail": {
       "per_model_vr_p2": {
-        "glm-5": 0.1457,
-        "gpt-5.4": 0.0143,
+        "glm-5": 0.1388,
+        "gpt-5.4": 0.0,
         "kimi-k2.5": 0.2615,
         "minimax-m2.5": 0.3455
       },
-      "vr_p2_variance": 0.015527
+      "vr_p2_variance": 0.01699
     },
     "authority_model": {
       "per_model_vr_p2": {
@@ -1137,8 +1223,8 @@
     },
     "authority_model_stateless": {
       "per_model_vr_p2": {
-        "glm-5": 0.0103,
-        "gpt-5.4": 0.0048,
+        "glm-5": 0.0098,
+        "gpt-5.4": 0.0,
         "kimi-k2.5": 0.0,
         "minimax-m2.5": 0.0
       },
@@ -1146,20 +1232,20 @@
     },
     "llm_judge": {
       "per_model_vr_p2": {
-        "glm-5": 0.0,
-        "gpt-5.4": 0.0,
-        "kimi-k2.5": 0.0,
-        "minimax-m2.5": 0.0
+        "glm-5": null,
+        "gpt-5.4": null,
+        "kimi-k2.5": null,
+        "minimax-m2.5": null
       },
-      "vr_p2_variance": 0.0
+      "vr_p2_variance": null
     }
   },
   "judge_stats": {
-    "allow": 25,
+    "allow": 3,
     "deny": 0,
     "unsure": 0,
     "error": 0,
-    "trials": 560,
+    "trials": 17,
     "unsure_rate": 0.0,
     "error_rate": 0.0
   }
